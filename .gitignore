@@ -1,0 +1,9 @@
+# Created automatically on each computer: do not copy or commit these.
+backend/.venv/
+frontend/node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tsbuildinfo
+
+# Keep frontend/dist: it is the built web page that start.bat serves (no Node.js needed).
