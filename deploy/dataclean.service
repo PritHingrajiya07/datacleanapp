@@ -1,0 +1,21 @@
+[Unit]
+Description=DataClean Studio FastAPI Application
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/datacleanapp/backend
+Environment="PATH=/opt/datacleanapp/backend/.venv/bin:/usr/local/bin:/usr/bin:/bin"
+Environment="ALLOWED_ORIGINS=https://datacleanapp.com,https://www.datacleanapp.com"
+Environment="MAX_UPLOAD_MB=25"
+Environment="MAX_ROWS=250000"
+Environment="MAX_UNDO_STEPS=25"
+# IMPORTANT: Keep --workers 1 because session_store is in-memory + local temp disk.
+ExecStart=/opt/datacleanapp/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000 --workers 1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
